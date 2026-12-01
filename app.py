@@ -19,6 +19,10 @@ ALGORITHM = "HS256"
 ACCESS_TOKEN_MINUTES = 480
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./data/cmas.db")
 
+# Fix Render's postgres:// URI scheme for SQLAlchemy 2.0 compatibility
+if DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
+
 # Ensure directory for SQLite database exists
 if DATABASE_URL.startswith("sqlite"):
     raw_path = DATABASE_URL.split("sqlite:///")[-1]
